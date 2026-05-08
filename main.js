@@ -4,6 +4,9 @@ spriteSheet.onload = () => {
 
     ctx.fillStyle = "#fff";
     ctx.font = "50px Arial";
+
+    let lastTime = 0;
+    let accumulator = 0;
     
     const saveManager = new SaveManager();
     const background = new Background();
@@ -105,9 +108,19 @@ spriteSheet.onload = () => {
         }
     }
 
-    function loop()
+    function loop(currentTime)
     {
-        update();
+        const deltaTime = currentTime - lastTime;
+        lastTime = currentTime;
+
+        accumulator += deltaTime;
+        
+        while (accumulator >= FIXED_TIME)
+        {
+            update();
+            accumulator -= FIXED_TIME;
+        }
+
         draw();
 
         window.requestAnimationFrame(loop);
