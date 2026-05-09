@@ -129,10 +129,12 @@ spriteSheet.onload = () => {
     window.requestAnimationFrame(loop);
 }
 
-canvas.addEventListener("mousedown", (event) => {
+canvas.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
     keys.click = true;
 });
 
-canvas.addEventListener("mouseup", (event) => {
+canvas.addEventListener("pointerup", (event) => {
+    event.preventDefault();
     keys.click = false;
 });
